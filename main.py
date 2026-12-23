@@ -32,7 +32,6 @@ def build_entry() -> str:
 def write_entry(entry: str) -> None:
     """Write the entry bytes with fixed, readable permissions."""
     os.makedirs(OUTPUT_DIR, exist_ok=True)
-    os.chmod(OUTPUT_DIR, 0o755)
     data = entry.encode("utf-8")
     fd = os.open(OUTPUT_PATH, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o644)
     try:
